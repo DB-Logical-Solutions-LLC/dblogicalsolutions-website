@@ -59,6 +59,14 @@ export default function Footer() {
             <h2 className="display text-xl text-white">Good to know</h2>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
+                <Link
+                  href="/tools/prepreg-calculator"
+                  className="hover:text-white"
+                >
+                  Prepreg usage calculator
+                </Link>
+              </li>
+              <li>
                 <Link href="/kidney-health" className="hover:text-white">
                   Kidney health basics
                 </Link>
