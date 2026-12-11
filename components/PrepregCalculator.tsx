@@ -173,13 +173,13 @@ export default function PrepregCalculator() {
     ["Pounds used", `${fmt(usedLb)} lb`],
     ["Pounds left", `${fmt(leftLb)} lb`],
     ["Linear feet used", `${fmt(usedLy * 3, 1)} ft`],
-    ["Square yards used", `${fmt(usedSf / 9, 1)} yd²`],
+    ["Linear feet left", `${fmt(leftLy * 3, 1)} ft`],
     ["Lb per linear yard", `${fmt(psf * sqftPerYd, 3)} lb`],
     ["Weight per area", `${fmt(psf, 4)} lb/ft²`],
   ];
 
   const summary = ok
-    ? `Used ${fmt(usedSf, 0)} ft² / ${fmt(usedLy, 1)} LY (${fmt(usedLb)} lb). Left ${fmt(leftSf, 0)} ft² / ${fmt(leftLy, 1)} LY. Width ${fmt(widthIn)} in.`
+    ? `Used ${fmt(usedSf, 0)} ft² / ${fmt(usedLy, 1)} LY / ${fmt(usedLy * 3, 1)} ft (${fmt(usedLb)} lb). Left ${fmt(leftSf, 0)} ft² / ${fmt(leftLy, 1)} LY / ${fmt(leftLy * 3, 1)} ft. Width ${fmt(widthIn)} in.`
     : "";
 
   async function copy() {
