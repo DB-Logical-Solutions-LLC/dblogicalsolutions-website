@@ -154,7 +154,7 @@ if (!turnstileResult.success) {
 
     const { data, error } = await resend.emails.send({
       from: "DB Logical Solutions <contact@dblogicalsolutions.com>",
-      to: ["david@dblogicalsolutions.com"],
+      to: ["info@dblogicalsolutions.com"],
       replyTo: email,
       subject: `New Project Inquiry - ${name}`,
       html: `

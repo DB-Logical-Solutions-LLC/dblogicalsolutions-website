@@ -83,10 +83,10 @@ export default function Footer() {
             <h2 className="display text-xl text-white">Reach me</h2>
             <p className="mt-4 text-sm leading-6">
               <a
-                href="mailto:david@dblogicalsolutions.com"
+                href="mailto:info@dblogicalsolutions.com"
                 className="font-medium text-white underline decoration-brand-bright decoration-2 underline-offset-4 hover:decoration-white"
               >
-                david@dblogicalsolutions.com
+                info@dblogicalsolutions.com
               </a>
               <br />
               DB Logical Solutions LLC

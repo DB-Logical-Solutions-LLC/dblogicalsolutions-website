@@ -211,10 +211,10 @@ export default function PrivacyPage() {
               <p className="mt-4">
                 Questions about this policy or your information? Email{" "}
                 <a
-                  href="mailto:david@dblogicalsolutions.com"
+                  href="mailto:info@dblogicalsolutions.com"
                   className="font-semibold text-brand underline underline-offset-4 hover:text-brand-deep"
                 >
-                  david@dblogicalsolutions.com
+                  info@dblogicalsolutions.com
                 </a>
                 .
               </p>

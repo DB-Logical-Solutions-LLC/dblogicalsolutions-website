@@ -43,10 +43,10 @@ export default function ContactPage() {
               <h2 className="display text-3xl">Prefer email?</h2>
               <p className="mt-2 leading-7 text-mute">
                 <a
-                  href="mailto:david@dblogicalsolutions.com"
+                  href="mailto:info@dblogicalsolutions.com"
                   className="font-semibold text-brand underline underline-offset-4 hover:text-brand-deep"
                 >
-                  david@dblogicalsolutions.com
+                  info@dblogicalsolutions.com
                 </a>
               </p>
             </div>
