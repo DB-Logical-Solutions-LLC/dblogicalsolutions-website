@@ -10,11 +10,11 @@ const plans = [
 const FOUNDING_DISCOUNT = 0.3;
 
 const extras = [
-  { label: "Sales add-on", value: "$49 a month on Starter" },
-  { label: "Manufacturing add-on", value: "$99 a month on Starter" },
+  { label: "Sales add-on", value: "$49 a month on any plan" },
+  { label: "Manufacturing add-on", value: "$99 a month on Starter. On Growth and Business it comes with the price that includes both, which costs less." },
   {
     label: "Both add-ons",
-    value: "Choose the price with both included. On Starter, pick it at sign-up or in your first 30 days.",
+    value: "See the included price on each plan. On Starter, pick it at sign-up or in your first 30 days.",
   },
   { label: "Extra users", value: "$15 a month each, on any plan" },
   { label: "Remote setup", value: "Optional, from $499 one time" },
