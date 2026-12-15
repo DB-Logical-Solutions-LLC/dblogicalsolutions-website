@@ -49,7 +49,7 @@ const facts = [
   { label: "Based in", value: "Massachusetts" },
   { label: "Background", value: "Supply chain management, including purchasing and shipping" },
   { label: "Education", value: "Bachelor’s degree in software engineering" },
-  { label: "Building now", value: "MaterialFlow, purchasing and inventory software" },
+  { label: "Product", value: "MaterialFlow, purchasing and inventory software" },
 ];
 
 export default function Home() {
@@ -122,13 +122,13 @@ export default function Home() {
                 MaterialFlow
               </h2>
               <span className="rounded-[2px] border border-brand-bright px-2.5 py-1 text-sm font-medium text-brand-bright">
-                In development
+                Now taking founding customers
               </span>
             </div>
 
             <p className="prose-block mt-6 text-lg leading-8 text-slate-300">
-              The purchasing and inventory software I’m building for small
-              manufacturers who need control over what is ordered, what is
+              Purchasing and inventory software for small manufacturers who
+              need control over what is ordered, what is
               late, and what has arrived, without taking on a full ERP.
             </p>
 
@@ -136,7 +136,7 @@ export default function Home() {
               href="/products/materialflow"
               className="btn btn-light mt-8"
             >
-              See what is in the first release
+              See features and pricing
             </Link>
           </div>
 

@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const allowedProjectTypes = [
+  "MaterialFlow Founding Customer",
   "Software / Application",
   "Automation / Data",
   "Manufacturing / Operations",

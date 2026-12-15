@@ -16,7 +16,7 @@ const facts = [
   },
   { label: "Education", value: "Bachelor’s degree in software engineering" },
   {
-    label: "Building now",
+    label: "Product",
     value: "MaterialFlow, purchasing and inventory software",
   },
 ];
@@ -65,8 +65,8 @@ export default function AboutPage() {
             </p>
             <p>
               The business is new. That means you work directly with the
-              person building your software, and what I am building right now
-              is MaterialFlow.
+              person building your software, and my main product is
+              MaterialFlow.
             </p>
           </div>
 

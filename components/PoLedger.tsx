@@ -108,8 +108,8 @@ export default function PoLedger() {
       </div>
 
       <figcaption className="mt-8 text-sm text-mute">
-        An example of the view MaterialFlow is being built to give you. The
-        suppliers and numbers are made up.
+        An example of what MaterialFlow shows you. The suppliers and numbers
+        are made up.
       </figcaption>
     </figure>
   );

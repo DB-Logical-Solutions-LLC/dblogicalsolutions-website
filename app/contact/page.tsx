@@ -24,19 +24,37 @@ const next = [
   },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const materialFlow = (await searchParams).interest === "materialflow";
+
   return (
     <>
-      <PageHero title="Tell me about the problem">
-        <p>
-          Describe what happens today and what goes wrong. You do not need a
-          full specification.
-        </p>
-      </PageHero>
+      {materialFlow ? (
+        <PageHero title="Become a MaterialFlow founding customer">
+          <p>
+            Tell me how your shop buys and tracks material today. I will reply
+            with whether MaterialFlow fits and what getting started looks like.
+          </p>
+        </PageHero>
+      ) : (
+        <PageHero title="Tell me about the problem">
+          <p>
+            Describe what happens today and what goes wrong. You do not need a
+            full specification.
+          </p>
+        </PageHero>
+      )}
 
       <section className="bg-sheet">
         <div className="wrap grid gap-12 py-14 md:py-20 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
-          <ContactForm />
+          <ContactForm
+            key={materialFlow ? "materialflow" : "general"}
+            materialFlow={materialFlow}
+          />
 
           <aside className="space-y-10 self-start">
             <div>

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PoLedger from "@/components/PoLedger";
+import MaterialFlowPricing from "@/components/MaterialFlowPricing";
 import CallToAction from "@/components/CallToAction";
 
 export const metadata: Metadata = {
   title: "MaterialFlow Purchasing & Inventory Software",
   description:
-    "MaterialFlow is purchasing and inventory software in development for small manufacturers: purchase order tracking, supplier follow-up by email link, and receiving into inventory.",
+    "Purchasing and inventory software for small manufacturers, from $99 a month. Now taking founding customers: 30% off for 24 months for the first 10 companies.",
 };
 
-const firstRelease = [
+const included = [
   {
     title: "Purchase order tracking",
     text: "Every open order in one list, sorted by what needs attention: late, not confirmed, or due soon.",
@@ -27,6 +28,10 @@ const firstRelease = [
     text: "Track material across receiving, raw stock, racks, and the floor, and move it between locations as it is used.",
   },
   {
+    title: "Lots, rolls, and counts",
+    text: "Track material by lot or roll when it matters, and run stock counts to keep the numbers honest.",
+  },
+  {
     title: "Full transaction history",
     text: "Every receipt and transfer is recorded and tied back to its purchase order line, so you can see where material came from and where it went.",
   },
@@ -34,16 +39,12 @@ const firstRelease = [
 
 const addOns = [
   {
-    title: "Sales & Quoting",
-    text: "Build quotes from your own material costs and past jobs instead of a spreadsheet that only one person understands.",
+    title: "Sales",
+    text: "Quotes, customers, and a shared list of leads, so everyone can see who called whom and what each job involves.",
   },
   {
     title: "Manufacturing",
-    text: "Work orders, bills of materials, and lot or batch traceability, with job history saved to help price the next one.",
-  },
-  {
-    title: "Sales leads (CRM)",
-    text: "A shared list of leads so everyone can see who called whom and what each job involves.",
+    text: "Jobs and their parts, bills of materials, work orders, and work centers.",
   },
 ];
 
@@ -58,7 +59,7 @@ export default function MaterialFlowPage() {
                 MaterialFlow
               </h1>
               <span className="rounded-[2px] border border-brand px-2.5 py-1 text-sm font-medium text-brand">
-                In development
+                Now taking founding customers
               </span>
             </div>
 
@@ -68,9 +69,17 @@ export default function MaterialFlowPage() {
               without taking on a full ERP.
             </p>
 
-            <Link href="/contact" className="btn btn-primary mt-8">
-              Tell me how you buy today
-            </Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/contact?interest=materialflow"
+                className="btn btn-primary"
+              >
+                Become a founding customer
+              </Link>
+              <a href="#pricing" className="btn btn-outline text-ink">
+                See pricing
+              </a>
+            </div>
           </div>
 
           <PoLedger />
@@ -80,11 +89,11 @@ export default function MaterialFlowPage() {
       <section className="bg-sheet">
         <div className="wrap py-16 md:py-24">
           <h2 className="display text-[clamp(2rem,4.5vw,3.5rem)]">
-            What the first release covers
+            What every plan includes
           </h2>
 
           <ul className="mt-10 border-t-2 border-ink">
-            {firstRelease.map((item) => (
+            {included.map((item) => (
               <li
                 key={item.title}
                 className="grid gap-3 border-b border-rule py-7 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-12"
@@ -119,8 +128,8 @@ export default function MaterialFlowPage() {
             </h2>
             <p className="prose-block mt-6 text-lg leading-8 text-mute">
               Purchasing and inventory is the core every shop starts with.
-              The modules below are planned as add-ons, so you only pay for
-              what your shop uses.
+              Sales and Manufacturing are add-ons, so you only pay for what
+              your shop uses.
             </p>
           </div>
         </div>
@@ -128,14 +137,9 @@ export default function MaterialFlowPage() {
 
       <section className="bg-sheet">
         <div className="wrap py-16 md:py-24">
-          <div className="flex flex-wrap items-center gap-4">
-            <h2 className="display text-[clamp(2rem,4.5vw,3.5rem)]">
-              Coming next
-            </h2>
-            <span className="rounded-[2px] border border-brand px-2.5 py-1 text-sm font-medium text-brand">
-              Add-on modules
-            </span>
-          </div>
+          <h2 className="display text-[clamp(2rem,4.5vw,3.5rem)]">
+            Add-on modules
+          </h2>
 
           <ul className="mt-10 border-t-2 border-ink">
             {addOns.map((item) => (
@@ -150,18 +154,16 @@ export default function MaterialFlowPage() {
               </li>
             ))}
           </ul>
-
-          <p className="prose-block mt-8 text-mute">
-            Nothing here is promised for a date. What gets built first will
-            depend on what shops tell me they need.
-          </p>
         </div>
       </section>
 
+      <MaterialFlowPricing />
+
       <CallToAction
-        title="Request early access"
-        text="MaterialFlow's first release is close. If chasing suppliers and checking stock eats part of your week, get on the early access list and tell me how your shop buys today."
-        button="Request early access"
+        title="Become a founding customer"
+        text="If chasing suppliers and checking stock eats part of your week, tell me how your shop buys today. I will tell you honestly whether MaterialFlow fits."
+        button="Become a founding customer"
+        href="/contact?interest=materialflow"
       />
     </>
   );

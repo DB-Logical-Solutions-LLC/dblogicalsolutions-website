@@ -4,10 +4,12 @@ export default function CallToAction({
   title = "Tell me what is slowing your shop down",
   text = "Describe the problem the way you would to a coworker. You will get a real reply and a practical next step. No obligation.",
   button = "Start a conversation",
+  href = "/contact",
 }: {
   title?: string;
   text?: string;
   button?: string;
+  href?: string;
 }) {
   return (
     <section className="border-t border-rule bg-sheet">
@@ -18,7 +20,7 @@ export default function CallToAction({
         </div>
 
         <div className="shrink-0">
-          <Link href="/contact" className="btn btn-primary">
+          <Link href={href} className="btn btn-primary">
             {button}
           </Link>
           <p className="mt-3 text-sm text-mute">

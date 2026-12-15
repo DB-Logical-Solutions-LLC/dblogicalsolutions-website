@@ -24,7 +24,10 @@ declare global {
 }
 
 // The server only accepts these exact values. Change the labels, not the values.
+const materialFlowType = "MaterialFlow Founding Customer";
+
 const projectTypes = [
+  { value: materialFlowType, label: "Becoming a MaterialFlow founding customer" },
   { value: "Software / Application", label: "A software tool or app" },
   { value: "Automation / Data", label: "Automation, data, or reports" },
   {
@@ -38,7 +41,11 @@ const projectTypes = [
 const inputClass =
   "mt-2 w-full rounded-[2px] border border-rule bg-white px-4 py-3 text-base text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-bright";
 
-export default function ContactForm() {
+export default function ContactForm({
+  materialFlow = false,
+}: {
+  materialFlow?: boolean;
+}) {
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
@@ -234,6 +241,7 @@ export default function ContactForm() {
                   type="radio"
                   name="projectType"
                   value={type.value}
+                  defaultChecked={materialFlow && type.value === materialFlowType}
                   required
                   className="h-4 w-4 accent-brand"
                 />
@@ -245,7 +253,7 @@ export default function ContactForm() {
 
         <div>
           <label htmlFor="message" className="font-semibold">
-            What is the problem?{" "}
+            {materialFlow ? "How do you buy today?" : "What is the problem?"}{" "}
             <span className="font-normal text-mute">(required)</span>
           </label>
           <textarea
@@ -253,7 +261,11 @@ export default function ContactForm() {
             name="message"
             required
             rows={7}
-            placeholder="What happens today, what goes wrong, and what would better look like?"
+            placeholder={
+              materialFlow
+                ? "How you track purchase orders and stock now, what goes wrong, and how many people would use MaterialFlow."
+                : "What happens today, what goes wrong, and what would better look like?"
+            }
             className={`${inputClass} resize-y`}
           />
         </div>

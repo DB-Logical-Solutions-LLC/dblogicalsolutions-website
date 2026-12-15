@@ -81,8 +81,8 @@ export default function PrepregCalculatorPage() {
             <p className="prose-block text-lg leading-8 text-mute">
               Most shops weigh prepreg in pounds, buy it in square feet or
               yards, and keep inventory in whatever unit the ERP forced on
-              them. I&apos;m building MaterialFlow, purchasing and inventory
-              software for small manufacturers, to keep stock numbers right
+              them. I built MaterialFlow, purchasing and inventory software
+              for small manufacturers, to keep stock numbers right
               without retyping logs. If tracking prepreg roll by roll matters
               to your shop, I want to hear how you do it today.
             </p>
