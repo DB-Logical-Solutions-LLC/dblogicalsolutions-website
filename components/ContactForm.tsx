@@ -6,7 +6,12 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 type Turnstile = {
   render: (
     container: HTMLElement,
-    options: { sitekey?: string; theme?: "light" | "dark" | "auto" },
+    options: {
+      sitekey?: string;
+      theme?: "light" | "dark" | "auto";
+      callback?: () => void;
+      "error-callback"?: () => void;
+    },
   ) => string | undefined;
   reset: (widgetId: string) => void;
   remove: (widgetId: string) => void;
@@ -41,6 +46,7 @@ export default function ContactForm() {
   const [errorMessage, setErrorMessage] = useState("");
 
   const [turnstileReady, setTurnstileReady] = useState(false);
+  const [checkFailed, setCheckFailed] = useState(false);
   const turnstileContainer = useRef<HTMLDivElement>(null);
   const turnstileWidget = useRef<string | undefined>(undefined);
 
@@ -53,10 +59,23 @@ export default function ContactForm() {
 
     if (!turnstileReady || !turnstile || !container) return;
 
-    const widgetId = turnstile.render(container, {
-      sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
-      theme: "light",
-    });
+    let widgetId: string | undefined;
+
+    // render() throws when the site key is missing or malformed. Uncaught, that
+    // takes down the whole page, so offer email instead.
+    try {
+      widgetId = turnstile.render(container, {
+        sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+        theme: "light",
+        callback: () => setCheckFailed(false),
+        "error-callback": () => setCheckFailed(true),
+      });
+    } catch (error) {
+      console.error("Security check could not start:", error);
+      queueMicrotask(() => setCheckFailed(true));
+      return;
+    }
+
     turnstileWidget.current = widgetId;
 
     return () => {
@@ -123,7 +142,24 @@ export default function ContactForm() {
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         strategy="afterInteractive"
         onReady={() => setTurnstileReady(true)}
+        onError={() => setCheckFailed(true)}
       />
+
+      {checkFailed && (
+        <p
+          role="alert"
+          className="mb-8 border-l-4 border-late bg-slip px-4 py-3 leading-7"
+        >
+          This form can&rsquo;t send messages right now. Please email me at{" "}
+          <a
+            href="mailto:info@dblogicalsolutions.com"
+            className="font-semibold text-brand underline underline-offset-4 hover:text-brand-deep"
+          >
+            info@dblogicalsolutions.com
+          </a>{" "}
+          instead.
+        </p>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid gap-6 sm:grid-cols-2">
@@ -227,7 +263,7 @@ export default function ContactForm() {
         <div>
           <button
             type="submit"
-            disabled={status === "sending"}
+            disabled={status === "sending" || checkFailed}
             className="btn btn-primary disabled:cursor-not-allowed disabled:opacity-60"
           >
             {status === "sending" ? "Sending..." : "Send to David"}
