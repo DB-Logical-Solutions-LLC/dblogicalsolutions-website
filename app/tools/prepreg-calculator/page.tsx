@@ -41,7 +41,7 @@ export default function PrepregCalculatorPage() {
       </PageHero>
 
       <section className="bg-slip">
-        <div className="wrap pb-16 md:pb-24">
+        <div className="wrap py-12 md:pb-24 md:pt-16">
           <PrepregCalculator />
         </div>
       </section>
