@@ -39,7 +39,7 @@ const projectTypes = [
 ];
 
 const inputClass =
-  "mt-2 w-full rounded-[2px] border border-rule bg-white px-4 py-3 text-base text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-bright";
+  "mt-2 w-full rounded-[2px] border border-rule bg-white px-4 py-3 text-base text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand";
 
 export default function ContactForm({
   materialFlow = false,
@@ -160,7 +160,7 @@ export default function ContactForm({
           This form can&rsquo;t send messages right now. Please email me at{" "}
           <a
             href="mailto:info@dblogicalsolutions.com"
-            className="font-semibold text-brand underline underline-offset-4 hover:text-brand-deep"
+            className="font-semibold text-brand underline underline-offset-4 hover:text-ink"
           >
             info@dblogicalsolutions.com
           </a>{" "}

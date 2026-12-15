@@ -121,7 +121,7 @@ export default function Home() {
               <h2 className="display text-[clamp(2.5rem,5.5vw,4.25rem)]">
                 MaterialFlow
               </h2>
-              <span className="rounded-[2px] border border-brand-bright px-2.5 py-1 text-sm font-medium text-brand-bright">
+              <span className="rounded-[2px] border border-brand px-2.5 py-1 text-sm font-medium text-white">
                 Now taking founding customers
               </span>
             </div>
@@ -140,7 +140,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <ul className="self-center border-l-4 border-brand-bright bg-ink-2">
+          <ul className="self-center border-l-4 border-brand bg-ink-2">
             {[
               {
                 title: "Purchase order tracking",
@@ -198,7 +198,7 @@ export default function Home() {
             </p>
             <Link
               href="/about"
-              className="mt-6 inline-block font-semibold text-brand underline underline-offset-4 hover:text-brand-deep"
+              className="mt-6 inline-block font-semibold text-brand underline underline-offset-4 hover:text-ink"
             >
               More about me
             </Link>
@@ -229,7 +229,7 @@ export default function Home() {
             </p>
             <Link
               href="/kidney-health"
-              className="mt-4 inline-block font-semibold text-brand underline underline-offset-4 hover:text-brand-deep"
+              className="mt-4 inline-block font-semibold text-brand underline underline-offset-4 hover:text-ink"
             >
               Read the basics
             </Link>

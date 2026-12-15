@@ -2,7 +2,10 @@
 
 /*
   Design tokens.
-  Ink and the bright blue come straight from the logo tile (#020817 / #1677ff).
+  Ink and the blue come straight from the logo (#020817 / #0a66ee).
+  There is only one blue. It is dark enough to read as text on white and
+  light gray (4.5:1 or better) and still shows on ink. Hover states use ink,
+  and small text on ink is white, not blue.
   Red, amber, and green are used only as purchase-order statuses.
   The pink and yellow are the carbon copies behind the hero form.
 */
@@ -13,9 +16,7 @@
   --color-sheet: #ffffff;
   --color-rule: #c8d0da;
   --color-mute: #475467;
-  --color-brand: #0b5bd3;
-  --color-brand-deep: #0847a8;
-  --color-brand-bright: #1677ff;
+  --color-brand: #0a66ee;
   --color-late: #b42318;
   --color-due: #8a5300;
   --color-due-bg: #fcefc7;
@@ -44,7 +45,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-brand-bright);
+  outline: 3px solid var(--color-brand);
   outline-offset: 3px;
 }
 
@@ -104,7 +105,7 @@ body {
   }
 
   .btn-primary:hover {
-    background: var(--color-brand-deep);
+    background: var(--color-ink);
   }
 
   .btn-light {

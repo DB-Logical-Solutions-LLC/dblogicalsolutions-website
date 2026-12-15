@@ -128,7 +128,7 @@ export default function KidneyHealthPage() {
                 <a
                   href={link.href}
                   rel="noopener noreferrer"
-                  className="block py-3 font-medium text-brand underline-offset-4 hover:text-brand-deep hover:underline"
+                  className="block py-3 font-medium text-brand underline-offset-4 hover:text-ink hover:underline"
                 >
                   {link.label}
                 </a>

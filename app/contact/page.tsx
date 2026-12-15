@@ -62,7 +62,7 @@ export default async function ContactPage({
               <p className="mt-2 leading-7 text-mute">
                 <a
                   href="mailto:info@dblogicalsolutions.com"
-                  className="font-semibold text-brand underline underline-offset-4 hover:text-brand-deep"
+                  className="font-semibold text-brand underline underline-offset-4 hover:text-ink"
                 >
                   info@dblogicalsolutions.com
                 </a>

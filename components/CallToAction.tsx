@@ -27,7 +27,7 @@ export default function CallToAction({
             Or email{" "}
             <a
               href="mailto:info@dblogicalsolutions.com"
-              className="font-medium text-brand underline underline-offset-4 hover:text-brand-deep"
+              className="font-medium text-brand underline underline-offset-4 hover:text-ink"
             >
               info@dblogicalsolutions.com
             </a>

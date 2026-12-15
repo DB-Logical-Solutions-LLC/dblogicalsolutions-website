@@ -24,7 +24,7 @@ function fmt(n: number, digits = 2) {
 }
 
 const inputClass =
-  "min-h-11 w-full rounded-[2px] border border-rule bg-sheet px-3 py-2 text-base text-ink focus:border-brand-bright";
+  "min-h-11 w-full rounded-[2px] border border-rule bg-sheet px-3 py-2 text-base text-ink focus:border-brand";
 const labelClass = "mb-1 block text-sm font-semibold";
 
 function Field({
@@ -340,7 +340,7 @@ export default function PrepregCalculator() {
           {err && <p className="mt-4 text-[15px] text-carbon-pink">{err}</p>}
         </div>
 
-        <dl className="grid grid-cols-2 border-t-4 border-brand-bright bg-sheet text-ink">
+        <dl className="grid grid-cols-2 border-t-4 border-brand bg-sheet text-ink">
           {details.map(([label, value], i) => (
             <div key={label} className={`border-rule px-5 py-4 ${i > 1 ? "border-t" : ""} ${i % 2 === 0 ? "border-r" : ""}`}>
               <dt className="text-sm text-mute">{label}</dt>
