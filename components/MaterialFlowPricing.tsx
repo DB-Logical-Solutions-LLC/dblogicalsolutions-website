@@ -10,8 +10,12 @@ const plans = [
 const FOUNDING_DISCOUNT = 0.3;
 
 const extras = [
-  { label: "Sales add-on", value: "$49 a month on any plan" },
-  { label: "Manufacturing add-on", value: "$99 a month on any plan" },
+  { label: "Sales add-on", value: "$49 a month on Starter" },
+  { label: "Manufacturing add-on", value: "$99 a month on Starter" },
+  {
+    label: "Both add-ons",
+    value: "Choose the price with both included. On Starter, pick it at sign-up or in your first 30 days.",
+  },
   { label: "Extra users", value: "$15 a month each, on any plan" },
   { label: "Remote setup", value: "Optional, from $499 one time" },
 ];
@@ -27,9 +31,9 @@ export default function MaterialFlowPricing() {
       <div className="wrap py-16 md:py-24">
         <h2 className="display text-[clamp(2rem,4.5vw,3.5rem)]">Pricing</h2>
         <p className="prose-block mt-6 text-lg leading-8 text-mute">
-          Every plan has the same purchasing and inventory features. Pick one by
-          how many people need to log in. Start with a 14-day free trial, no
-          card required.
+          One flat price for your team, not a price per user. Every plan has the
+          same purchasing and inventory features, so pick one by how many people
+          need to log in. Start with a 14-day free trial, no card required.
         </p>
 
         <ul className="mt-10 grid border border-rule bg-sheet md:grid-cols-3">
