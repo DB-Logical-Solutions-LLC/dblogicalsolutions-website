@@ -1,7 +1,22 @@
 "use client";
 
 import Script from "next/script";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+
+type Turnstile = {
+  render: (
+    container: HTMLElement,
+    options: { sitekey?: string; theme?: "light" | "dark" | "auto" },
+  ) => string | undefined;
+  reset: (widgetId: string) => void;
+  remove: (widgetId: string) => void;
+};
+
+declare global {
+  interface Window {
+    turnstile?: Turnstile;
+  }
+}
 
 // The server only accepts these exact values. Change the labels, not the values.
 const projectTypes = [
@@ -24,6 +39,31 @@ export default function ContactForm() {
   >("idle");
 
   const [errorMessage, setErrorMessage] = useState("");
+
+  const [turnstileReady, setTurnstileReady] = useState(false);
+  const turnstileContainer = useRef<HTMLDivElement>(null);
+  const turnstileWidget = useRef<string | undefined>(undefined);
+
+  // Turnstile only finds widgets by itself when its script first loads, so a
+  // visitor who left this page and came back got no security check. Draw it
+  // every time the form appears instead.
+  useEffect(() => {
+    const turnstile = window.turnstile;
+    const container = turnstileContainer.current;
+
+    if (!turnstileReady || !turnstile || !container) return;
+
+    const widgetId = turnstile.render(container, {
+      sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+      theme: "light",
+    });
+    turnstileWidget.current = widgetId;
+
+    return () => {
+      if (widgetId) turnstile.remove(widgetId);
+      turnstileWidget.current = undefined;
+    };
+  }, [turnstileReady]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -69,14 +109,20 @@ export default function ContactForm() {
       } else {
         setErrorMessage("Something went wrong. Please try again.");
       }
+    } finally {
+      // Each security check can only be used once, so get a fresh one.
+      if (turnstileWidget.current) {
+        window.turnstile?.reset(turnstileWidget.current);
+      }
     }
   }
 
   return (
     <div>
       <Script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         strategy="afterInteractive"
+        onReady={() => setTurnstileReady(true)}
       />
 
       <form onSubmit={handleSubmit} className="space-y-6">
@@ -176,11 +222,7 @@ export default function ContactForm() {
           />
         </div>
 
-        <div
-          className="cf-turnstile"
-          data-sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
-          data-theme="light"
-        />
+        <div ref={turnstileContainer} />
 
         <div>
           <button

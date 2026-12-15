@@ -12,19 +12,19 @@ const links = [
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-ink text-white">
-      <div className="wrap flex items-center justify-between py-2">
+      <div className="wrap flex items-center justify-between py-3">
         <Link
           href="/"
           className="flex items-center"
           aria-label="DB Logical Solutions home"
         >
           <Image
-            src="/images/db-logo-fixed.svg"
+            src="/images/db-logical-logo-dark.svg"
             alt="DB Logical Solutions"
-            width={365}
-            height={310}
+            width={469}
+            height={104}
             priority
-            className="h-16 w-auto object-contain"
+            className="h-10 w-auto md:h-11 object-contain"
           />
         </Link>
 

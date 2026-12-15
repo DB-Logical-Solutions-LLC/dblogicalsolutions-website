@@ -13,11 +13,11 @@ export default function Footer() {
               aria-label="DB Logical Solutions home"
             >
               <Image
-                src="/images/db-logo-fixed.svg"
+                src="/images/db-logical-logo-dark.svg"
                 alt="DB Logical Solutions"
-                width={365}
-                height={310}
-                className="h-24 w-auto object-contain"
+                width={469}
+                height={104}
+                className="h-14 w-auto object-contain"
               />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">
