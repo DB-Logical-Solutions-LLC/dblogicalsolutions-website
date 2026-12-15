@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-
-type NavLink = { href: string; label: string };
+import { isCurrent, type NavLink } from "@/components/NavLinks";
 
 export default function MobileNav({ links }: { links: NavLink[] }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <div className="md:hidden">
+    <div className="self-center md:hidden">
       <button
         type="button"
         aria-expanded={open}
@@ -27,17 +28,26 @@ export default function MobileNav({ links }: { links: NavLink[] }) {
           className="absolute inset-x-0 top-full border-t border-white/10 bg-ink px-5 pb-5 pt-2"
         >
           <ul>
-            {links.map((link) => (
-              <li key={link.href} className="border-b border-white/10">
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-3 text-base font-medium text-white"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {links.map((link) => {
+              const current = isCurrent(pathname, link.href);
+
+              return (
+                <li key={link.href} className="border-b border-white/10">
+                  <Link
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={current ? "page" : undefined}
+                    className={`block border-l-4 px-3 py-3 text-base text-white ${
+                      current
+                        ? "border-brand bg-white/10 font-semibold"
+                        : "border-transparent font-medium"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <Link
             href="/contact"

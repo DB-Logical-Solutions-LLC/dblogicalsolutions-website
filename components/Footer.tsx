@@ -84,7 +84,7 @@ export default function Footer() {
             <p className="mt-4 text-sm leading-6">
               <a
                 href="mailto:info@dblogicalsolutions.com"
-                className="font-medium text-white underline decoration-brand-bright decoration-2 underline-offset-4 hover:decoration-white"
+                className="font-medium text-white underline decoration-brand decoration-2 underline-offset-4 hover:decoration-white"
               >
                 info@dblogicalsolutions.com
               </a>

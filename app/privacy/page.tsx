@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "How DB Logical Solutions collects, uses, and protects the information you share when you visit our website or contact us about a project.",
 };
 
-const lastUpdated = "October 17, 2026";
+const lastUpdated = "December 15, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -212,7 +212,7 @@ export default function PrivacyPage() {
                 Questions about this policy or your information? Email{" "}
                 <a
                   href="mailto:info@dblogicalsolutions.com"
-                  className="font-semibold text-brand underline underline-offset-4 hover:text-brand-deep"
+                  className="font-semibold text-brand underline underline-offset-4 hover:text-ink"
                 >
                   info@dblogicalsolutions.com
                 </a>

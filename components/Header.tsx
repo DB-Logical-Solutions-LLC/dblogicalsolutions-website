@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import MobileNav from "@/components/MobileNav";
+import NavLinks from "@/components/NavLinks";
 
 const links = [
   { href: "/services", label: "Services" },
@@ -12,10 +13,10 @@ const links = [
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-ink text-white">
-      <div className="wrap flex items-center justify-between py-3">
+      <div className="wrap flex items-stretch justify-between">
         <Link
           href="/"
-          className="flex items-center"
+          className="flex items-center py-3"
           aria-label="DB Logical Solutions home"
         >
           <Image
@@ -28,17 +29,9 @@ export default function Header() {
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-[15px] font-medium text-slate-200 transition-colors hover:text-white"
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link href="/contact" className="btn btn-light">
+        <nav aria-label="Main" className="hidden items-stretch md:flex">
+          <NavLinks links={links} />
+          <Link href="/contact" className="btn btn-light ml-4 self-center">
             Discuss a project
           </Link>
         </nav>
