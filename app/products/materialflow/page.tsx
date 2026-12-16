@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PoLedger from "@/components/PoLedger";
 import MaterialFlowPricing from "@/components/MaterialFlowPricing";
+import AppPictures from "@/components/AppPictures";
 import CallToAction from "@/components/CallToAction";
 
 export const metadata: Metadata = {
@@ -91,6 +92,8 @@ export default function MaterialFlowPage() {
           <PoLedger />
         </div>
       </section>
+
+      <AppPictures />
 
       <section className="bg-sheet">
         <div className="wrap py-16 md:py-24">
