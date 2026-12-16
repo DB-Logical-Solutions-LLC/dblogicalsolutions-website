@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageHero from "@/components/PageHero";
+import Link from "next/link";
 import CallToAction from "@/components/CallToAction";
 
 export const metadata: Metadata = {
@@ -39,19 +39,53 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="Hi, I’m David">
-        <p>
-          I build software for the people who buy, receive, and ship material
-          for a living.
-        </p>
-      </PageHero>
+      <section className="border-b border-rule bg-slip">
+        <div className="wrap grid gap-12 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
+          <div>
+            <h1 className="display text-[clamp(2.75rem,6.4vw,5.25rem)]">
+              Software from the purchasing side of the desk
+            </h1>
+
+            <p className="prose-block mt-6 text-lg leading-8 text-mute">
+              I’m David, the owner of DB Logical Solutions. I’ve done the
+              purchasing and shipping work myself, so I build software around
+              how it really gets done.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/contact" className="btn btn-primary">
+                Talk through your shop
+              </Link>
+              <Link
+                href="/products/materialflow"
+                className="btn btn-outline text-ink"
+              >
+                See MaterialFlow
+              </Link>
+            </div>
+          </div>
+
+          <dl className="border-t-2 border-ink">
+            {facts.map((fact) => (
+              <div
+                key={fact.label}
+                className="grid gap-1 border-b border-rule py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"
+              >
+                <dt className="text-sm font-medium text-mute">{fact.label}</dt>
+                <dd className="font-medium">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       <section className="bg-sheet">
-        <div className="wrap grid gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="wrap grid gap-8 py-16 md:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <h2 className="display text-[clamp(2rem,4.5vw,3.25rem)]">
+            Where I’m coming from
+          </h2>
+
           <div className="prose-block space-y-5 text-lg leading-8 text-mute">
-            <h2 className="display text-[clamp(2rem,4.5vw,3.25rem)] text-ink">
-              Where I’m coming from
-            </h2>
             <p>
               My career has been in supply chain management, including
               purchasing and shipping. I’ve seen how much of that work runs on
@@ -69,18 +103,6 @@ export default function AboutPage() {
               MaterialFlow.
             </p>
           </div>
-
-          <dl className="self-start border-t-2 border-ink">
-            {facts.map((fact) => (
-              <div
-                key={fact.label}
-                className="grid gap-1 border-b border-rule py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"
-              >
-                <dt className="text-sm font-medium text-mute">{fact.label}</dt>
-                <dd className="font-medium">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
