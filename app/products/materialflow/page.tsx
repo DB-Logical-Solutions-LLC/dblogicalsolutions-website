@@ -5,7 +5,10 @@ import MaterialFlowPricing from "@/components/MaterialFlowPricing";
 import CallToAction from "@/components/CallToAction";
 
 export const metadata: Metadata = {
-  title: "MaterialFlow Purchasing & Inventory Software",
+  title: {
+    absolute:
+      "MaterialFlow by DB Logical Solutions LLC | Purchasing & Inventory Software",
+  },
   description:
     "Purchasing and inventory software for small manufacturers, from $99 a month. Now taking founding customers: 30% off for 24 months for the first 10 companies.",
 };
@@ -56,7 +59,10 @@ export default function MaterialFlowPage() {
           <div>
             <div className="flex flex-wrap items-center gap-4">
               <h1 className="display text-[clamp(3rem,7vw,5.5rem)]">
-                MaterialFlow
+                MaterialFlow{" "}
+                <span className="mt-2 block font-sans text-xl font-medium leading-snug tracking-normal text-mute md:text-2xl">
+                  by DB Logical Solutions LLC
+                </span>
               </h1>
               <span className="rounded-[2px] border border-brand px-2.5 py-1 text-sm font-medium text-brand">
                 Now taking founding customers

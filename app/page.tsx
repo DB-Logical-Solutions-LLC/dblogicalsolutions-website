@@ -119,7 +119,10 @@ export default function Home() {
           <div>
             <div className="flex flex-wrap items-center gap-4">
               <h2 className="display text-[clamp(2.5rem,5.5vw,4.25rem)]">
-                MaterialFlow
+                MaterialFlow{" "}
+                <span className="mt-2 block font-sans text-lg font-medium leading-snug tracking-normal text-slate-300 md:text-xl">
+                  by DB Logical Solutions LLC
+                </span>
               </h2>
               <span className="rounded-[2px] border border-brand px-2.5 py-1 text-sm font-medium text-white">
                 Now taking founding customers
