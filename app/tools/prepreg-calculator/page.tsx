@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import PrepregCalculator from "@/components/PrepregCalculator";
 import CallToAction from "@/components/CallToAction";
+import PrepregToolSwitch from "@/components/PrepregToolSwitch";
 
 export const metadata: Metadata = {
   title: "Prepreg Usage Calculator: Roll Weight to Square Feet & Linear Yards",
@@ -42,6 +43,7 @@ export default function PrepregCalculatorPage() {
 
       <section className="bg-slip">
         <div className="wrap py-12 md:pb-24 md:pt-16">
+          <PrepregToolSwitch current="/tools/prepreg-calculator" />
           <PrepregCalculator />
         </div>
       </section>
