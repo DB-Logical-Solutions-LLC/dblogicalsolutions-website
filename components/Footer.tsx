@@ -67,6 +67,14 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/tools/prepreg-material-needed"
+                  className="hover:text-white"
+                >
+                  Prepreg material calculator
+                </Link>
+              </li>
+              <li>
                 <Link href="/kidney-health" className="hover:text-white">
                   Kidney health basics
                 </Link>
