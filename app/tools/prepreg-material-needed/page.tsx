@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import PrepregNeedCalculator from "@/components/PrepregNeedCalculator";
 import PrepregToolSwitch from "@/components/PrepregToolSwitch";
 import CallToAction from "@/components/CallToAction";
+import ToolDisclaimer from "@/components/ToolDisclaimer";
 
 export const metadata: Metadata = {
   title: "Prepreg Material Calculator: How Much to Cut a Job",
@@ -46,6 +47,7 @@ export default function PrepregMaterialNeededPage() {
         <div className="wrap py-12 md:pb-24 md:pt-16">
           <PrepregToolSwitch current="/tools/prepreg-material-needed" />
           <PrepregNeedCalculator />
+          <ToolDisclaimer />
         </div>
       </section>
 
