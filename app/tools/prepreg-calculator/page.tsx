@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import PrepregCalculator from "@/components/PrepregCalculator";
 import CallToAction from "@/components/CallToAction";
+import ToolDisclaimer from "@/components/ToolDisclaimer";
 import PrepregToolSwitch from "@/components/PrepregToolSwitch";
 
 export const metadata: Metadata = {
@@ -45,6 +46,7 @@ export default function PrepregCalculatorPage() {
         <div className="wrap py-12 md:pb-24 md:pt-16">
           <PrepregToolSwitch current="/tools/prepreg-calculator" />
           <PrepregCalculator />
+          <ToolDisclaimer />
         </div>
       </section>
 
